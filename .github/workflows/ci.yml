@@ -23,10 +23,10 @@ jobs:
   install-linux:
     needs: lint
     runs-on: ubuntu-latest
-    env:
-      HOME: ${{ runner.temp }}/home
     steps:
       - uses: actions/checkout@v4
+      - name: HOME jetable
+        run: echo "HOME=$RUNNER_TEMP/home" >> "$GITHUB_ENV"
       - name: Poste perso (vault + palace), deux fois pour l'idempotence
         run: |
           mkdir -p "$HOME/vault/.obsidian" && touch "$HOME/.bashrc"
@@ -55,10 +55,11 @@ jobs:
     defaults:
       run:
         shell: ${{ matrix.shell }}
-    env:
-      AGENTIC_TEST_HOME: ${{ runner.temp }}\home
     steps:
       - uses: actions/checkout@v4
+      - name: HOME jetable
+        shell: pwsh   # écrit GITHUB_ENV en UTF-8 sans BOM
+        run: Add-Content -Path $env:GITHUB_ENV -Value "AGENTIC_TEST_HOME=$env:RUNNER_TEMP\home"
       - name: Poste perso (vault + palace), deux fois pour l'idempotence
         run: |
           New-Item -ItemType Directory -Force "$env:AGENTIC_TEST_HOME\vault\.obsidian" | Out-Null
