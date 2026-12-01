@@ -1,6 +1,6 @@
 # Agentic Dev Toolbox
 
-Un **hub personnel et agnostique** pour le développement agentique. Il référence et stocke
+Un **hub personnel (dépôt privé) et agnostique** pour le développement agentique. Il référence et stocke
 tout le matériel réutilisable — skills, agents, hooks, commandes, serveurs MCP, règles,
 frameworks et outils — indépendamment d'un LLM (Claude, GPT, Gemini…) ou d'un CLI
 (Claude Code, Cursor, Aider, Codex CLI, Gemini CLI…) en particulier.
@@ -31,15 +31,15 @@ Ce repo est **hybride** :
 Le repo s'organise par **concept**, pas par éditeur. La plupart des écosystèmes agentiques
 exposent les mêmes briques sous des noms différents. Table d'équivalence :
 
-| Concept (ce repo)        | Claude Code            | OpenCode                         | Cursor                 | Autres / standard            |
-|--------------------------|------------------------|----------------------------------|------------------------|------------------------------|
-| **Instructions / règles**| `CLAUDE.md`            | `instructions` (opencode.jsonc)  | `.cursorrules`, Rules  | `AGENTS.md`, system prompt   |
-| **Skills**               | `~/.claude/skills/`    | `~/.claude/skills/` (lu aussi)   | —                      | Agent Skills (`SKILL.md`)    |
-| **Agents / subagents**   | `~/.claude/agents/`    | `~/.config/opencode/agent/`      | agents                 | définitions de rôles         |
-| **Hooks (cycle de vie)** | `settings.json` hooks  | plugins                          | —                      | scripts pre/post-événement   |
-| **Commandes / prompts**  | slash commands         | `~/.config/opencode/command/`    | commands               | prompts paramétrés           |
-| **Outils externes**      | **MCP**                | **MCP**                          | **MCP**                | **MCP** (universel)          |
-| **Marketplaces/plugins** | plugins                | plugins npm                      | extensions             | registres                    |
+| Concept (ce repo)        | Claude Code            | OpenCode                         | Copilot (CLI / VS Code)                | Autres / standard            |
+|--------------------------|------------------------|----------------------------------|----------------------------------------|------------------------------|
+| **Instructions / règles**| `CLAUDE.md`            | `instructions` (opencode.jsonc)  | `COPILOT_CUSTOM_INSTRUCTIONS_DIRS`, `~/.copilot/copilot-instructions.md` | `AGENTS.md`, system prompt   |
+| **Skills**               | `~/.claude/skills/`    | `~/.claude/skills/` (lu aussi)   | `~/.claude/skills/` (lu aussi)         | Agent Skills (`SKILL.md`)    |
+| **Agents / subagents**   | `~/.claude/agents/`    | `~/.config/opencode/agent/`      | agents personnalisés                   | définitions de rôles         |
+| **Hooks (cycle de vie)** | `settings.json` hooks  | plugins                          | hooks                                  | scripts pre/post-événement   |
+| **Commandes / prompts**  | slash commands         | `~/.config/opencode/command/`    | prompt files                           | prompts paramétrés           |
+| **Outils externes**      | **MCP** (user)         | **MCP** (`mcp`)                  | **MCP** (`~/.copilot/mcp-config.json`) | **MCP** (universel)          |
+| **Marketplaces/plugins** | plugins                | plugins npm                      | extensions / plugins                   | registres                    |
 
 Chaque entrée du catalogue indique sa **compatibilité** : `agnostique`, ou l'écosystème ciblé.
 Les **serveurs MCP** sont la brique la plus agnostique : privilégie-les quand c'est possible.
@@ -50,7 +50,8 @@ Les **serveurs MCP** sont la brique la plus agnostique : privilégie-les quand c
 
 Une seule source de vérité, lue par OpenCode, Claude Code et Copilot, installée sur chaque
 poste par le skill [`init-nouveau-pc`](vault/skills/init-nouveau-pc/SKILL.md) (ou
-directement par `scripts/install.ps1` / `scripts/install.sh`) :
+directement par `scripts/install.ps1` / `scripts/install.sh`), vérifiée par
+`scripts/doctor.*` :
 
 - **Instructions** : [`vault/instructions/AGENTS.md`](vault/instructions/AGENTS.md),
   agnostique ; `CLAUDE.md` l'importe pour Claude Code.
@@ -60,7 +61,13 @@ directement par `scripts/install.ps1` / `scripts/install.sh`) :
   [`vault/skills/obsidian-vault`](vault/skills/obsidian-vault/SKILL.md).
 - **Mémoire verbatim** : MemPalace via MCP, palace en variable (`MEMPALACE_PALACE_PATH`),
   un palace par client sur les postes client.
-- **Identifiants** : jamais ici. `/connect` dans OpenCode, connexion Claude Code, par poste.
+- **Serveurs MCP** : un registre unique, [`vault/mcp/servers.json`](vault/mcp/README.md),
+  rendu pour les trois harnais, filtré par profil, OS et prérequis.
+- **Couches** : socle (`vault/`) → profil (`profiles/<profil>/`) → overlay privé du client
+  (hors dépôt). Voir [`profiles/README.md`](profiles/README.md).
+- **Identifiants** : jamais ici. `/connect` dans OpenCode, connexion Claude Code, par poste ;
+  secrets MCP en variables d'environnement (`${NOM}`).
+- **claude.ai** : `scripts/package-skills.*` zippe les skills pour l'app web/desktop.
 
 > ⚠️ Vocabulaire : le dossier `vault/` de ce dépôt est le **coffre** d'artefacts. « Le
 > vault » tout court désigne le vault **Obsidian**.
@@ -83,16 +90,22 @@ directement par `scripts/install.ps1` / `scripts/install.sh`) :
 │   └── learning.md          # Ressources d'apprentissage & références
 ├── vault/                   # Artefacts réutilisables réels (à toi)
 │   ├── instructions/        # AGENTS.md (canonique), CLAUDE.md, modules…
+│   ├── mcp/                 # Registre MCP unique (servers.json)
 │   ├── settings/            # Configs portables (préférences, modèle OpenCode)
 │   ├── skills/              # Skills maison (dont init-nouveau-pc, obsidian-vault)
 │   ├── agents/              # Agents maison
 │   ├── hooks/               # Hooks maison
 │   ├── commands/            # Commandes maison
 │   └── templates/           # Templates / boilerplates
+├── profiles/                # Couches par contexte (exemple-client/…)
 ├── scripts/
-│   ├── install.ps1          # Installation d'un poste Windows (sans admin)
+│   ├── install.ps1          # Installation d'un poste Windows (sans admin, sans Python)
 │   ├── install.sh           # Installation Linux / macOS / WSL
+│   ├── doctor.ps1 / .sh     # Diagnostic d'un poste
+│   ├── package-skills.*     # Zips des skills pour claude.ai
+│   ├── lib/agentic.py       # Moteur : rendu MCP, lint, packaging
 │   └── add-instructions.sh  # Ajout d'un module d'instructions
+├── .github/workflows/       # CI (lint, install Linux/Windows), gitleaks, release zip
 ├── AGENTS.md / CLAUDE.md    # Consignes pour l'agent qui travaille DANS ce dépôt
 └── docs/
     └── bootstrap.md         # Reconstituer une machine à zéro
@@ -104,6 +117,9 @@ directement par `scripts/install.ps1` / `scripts/install.sh`) :
 
 - **Nouvelle machine ?** → clone, ouvre OpenCode ou Claude Code dans le dépôt et dis
   « initialise ce pc » ; détails dans [`docs/bootstrap.md`](docs/bootstrap.md).
+- **Ajouter un serveur MCP ?** → une entrée dans [`vault/mcp/servers.json`](vault/mcp/README.md),
+  puis relance `install.*`.
+- **Quelque chose cloche ?** → `scripts/doctor.sh` / `.\scripts\doctor.ps1`.
 - **Ajouter une ressource externe ?** → dans le bon fichier de [`catalog/`](catalog/).
 - **Ajouter un artefact à toi ?** → dans le bon dossier de [`vault/`](vault/).
 

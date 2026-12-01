@@ -1,0 +1,14 @@
+# pre-commit install   → secrets et lint vérifiés avant chaque commit
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.2
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: agentic-lint
+        name: lint skills + registres MCP
+        entry: python scripts/lib/agentic.py lint .
+        language: system
+        pass_filenames: false
+        files: (SKILL\.md|servers\.json)$

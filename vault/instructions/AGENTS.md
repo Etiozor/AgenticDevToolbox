@@ -2,7 +2,9 @@
 
 > Source canonique de mes instructions, lue par tous mes harnais (OpenCode, Claude Code,
 > Copilot…). Installée par `scripts/install.*` dans `~/.agentic/instructions/AGENTS.md`.
-> Ce fichier est **public** : rien de personnel, aucun nom de client, aucun chemin machine.
+> Ce fichier est installé sur tous mes postes, **y compris chez mes clients** : aucun nom de
+> client, aucun chemin machine. Les compléments par contexte viennent des couches
+> `profiles/<profil>/` et overlay, chargées après ce fichier.
 > Les valeurs propres au poste sont dans `~/.agentic/local.md` (généré, non versionné).
 
 ## Qui je suis et comment me répondre
@@ -24,7 +26,8 @@ Lis `~/.agentic/local.md` (importé automatiquement quand le harnais le permet) 
 **profil actif** (`perso` ou un client), le chemin de mon **vault Obsidian** et celui de mon
 **palace MemPalace** sur cette machine. Les mêmes valeurs sont dans les variables
 d'environnement `OBSIDIAN_VAULT`, `MEMPALACE_PALACE_PATH`, `AGENTIC_PROFILE` et
-`AGENTIC_TOOLBOX`. Si rien n'est configuré, propose le skill `init-nouveau-pc`.
+`AGENTIC_TOOLBOX`. Si rien n'est configuré, propose le skill `init-nouveau-pc` ; si quelque
+chose semble mal configuré, propose `scripts/doctor.sh` / `scripts/doctor.ps1`.
 
 ## Mes connaissances : le second cerveau
 

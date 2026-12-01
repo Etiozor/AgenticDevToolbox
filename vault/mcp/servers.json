@@ -1,0 +1,26 @@
+{
+  "_doc": "Registre MCP unique. Rendu par scripts/install.* vers OpenCode, Claude Code et Copilot. Syntaxe : voir vault/mcp/README.md. JSON pur (pas de commentaires) pour rester lisible par Windows PowerShell 5.1.",
+  "servers": {
+    "mempalace": {
+      "description": "Mémoire verbatim + recherche sémantique (palace local du poste).",
+      "command": "{{MEMPALACE_CMD}}",
+      "env": { "MEMPALACE_PALACE_PATH": "{{MEMPALACE_PALACE_PATH}}" },
+      "requires": ["palace"]
+    },
+    "mempalace-remote": {
+      "description": "MemPalace perso exposé en HTTP sur mon infra (continuité entre mes postes). Jamais sur un poste client.",
+      "url": "{{MEMPALACE_REMOTE_URL}}",
+      "headers": { "Authorization": "Bearer ${MEMPALACE_REMOTE_TOKEN}" },
+      "requires": ["env:MEMPALACE_REMOTE_URL"],
+      "profiles": ["perso"]
+    },
+    "microsoft-learn": {
+      "description": "Docs Microsoft officielles (Fabric, Power BI, ADF, SQL Server, Azure). Sans clé.",
+      "url": "https://learn.microsoft.com/api/mcp"
+    },
+    "context7": {
+      "description": "Docs à jour des bibliothèques et frameworks. Clé optionnelle (limites de débit).",
+      "url": "https://mcp.context7.com/mcp"
+    }
+  }
+}

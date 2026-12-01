@@ -19,3 +19,7 @@ Thumbs.db
 # Divers
 node_modules/
 *.log
+
+# Artefacts générés
+dist/
+__pycache__/
