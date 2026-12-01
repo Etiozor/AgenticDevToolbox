@@ -1,0 +1,6 @@
+{
+  "_doc": "Surcharge du registre du socle pour ce profil. {\"enabled\": false} coupe un serveur du socle ; une entrée complète en ajoute ou en remplace un.",
+  "servers": {
+    "context7": { "enabled": false }
+  }
+}
