@@ -5,6 +5,10 @@ branche indifféremment sur Claude Code, Cursor, et tout client compatible. Priv
 
 > Référence protocole & serveurs de référence : `github.com/modelcontextprotocol/servers`
 > et `modelcontextprotocol.io`.
+>
+> **Installés pour de vrai** : ce catalogue décrit, le registre
+> [`vault/mcp/servers.json`](../vault/mcp/README.md) installe. Pour brancher un serveur
+> d'ici sur tous tes harnais, ajoute-lui une entrée dans le registre.
 
 ---
 
@@ -25,6 +29,19 @@ branche indifféremment sur Claude Code, Cursor, et tout client compatible. Priv
 - **Notes** : à documenter au fur et à mesure (clé API / endpoint par serveur).
 
 ---
+
+### Microsoft Learn — docs Microsoft officielles
+- **Lien** : `https://learn.microsoft.com/api/mcp` (serveur distant)
+- **Type** : MCP HTTP, sans authentification
+- **Compatibilité** : agnostique — **dans le registre** (`microsoft-learn`)
+- **À quoi ça sert** : recherche et lecture de la doc Fabric, Power BI, DAX, ADF, SQL Server,
+  Azure, à jour, plutôt que la mémoire du modèle.
+
+### Context7 — docs de bibliothèques à jour
+- **Lien** : `https://mcp.context7.com/mcp` (serveur distant)
+- **Type** : MCP HTTP ; clé API optionnelle (limites de débit plus hautes)
+- **Compatibilité** : agnostique — **dans le registre** (`context7`)
+- **À quoi ça sert** : documentation versionnée des bibliothèques et frameworks de code.
 
 ### MemPalace — système de mémoire (serveur MCP, 44 outils)
 - **Lien** : `github.com/MemPalace/mempalace` · image `ghcr.io/mempalace/mempalace`
