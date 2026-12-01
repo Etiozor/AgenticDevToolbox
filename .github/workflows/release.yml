@@ -1,0 +1,22 @@
+# Publie un zip de la toolbox à chaque tag vX.Y.Z : pour les postes clients sans Git ou
+# sans accès à GitHub depuis le terminal (téléchargement par navigateur, puis install.*).
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Archive
+        run: git archive --format=zip --prefix=AgenticDevToolbox/ -o "AgenticDevToolbox-${GITHUB_REF_NAME}.zip" HEAD
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "AgenticDevToolbox-${GITHUB_REF_NAME}.zip" --generate-notes

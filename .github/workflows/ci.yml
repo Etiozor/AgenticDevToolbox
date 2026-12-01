@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Lint des skills et des registres MCP
+        run: python scripts/lib/agentic.py lint .
+      - name: ShellCheck
+        run: shellcheck -S warning scripts/*.sh
+
+  install-linux:
+    needs: lint
+    runs-on: ubuntu-latest
+    env:
+      HOME: ${{ runner.temp }}/home
+    steps:
+      - uses: actions/checkout@v4
+      - name: Poste perso (vault + palace), deux fois pour l'idempotence
+        run: |
+          mkdir -p "$HOME/vault/.obsidian" && touch "$HOME/.bashrc"
+          for i in 1 2; do scripts/install.sh --vault "$HOME/vault" --palace "$HOME/.mempalace/perso" --mempalace-cmd mempalace-mcp; done
+          test "$(grep -c 'agentic:begin' "$HOME/.claude/CLAUDE.md")" = 1
+          python3 -c "import json,sys; s=json.load(open(sys.argv[1]))['mcpServers']; assert {'mempalace','microsoft-learn'} <= set(s), s" "$HOME/.copilot/mcp-config.json"
+          . "$HOME/.agentic/env.sh" && scripts/doctor.sh --no-fetch
+      - name: Bascule en profil client (palace perso retiré, context7 coupé par le profil)
+        run: |
+          scripts/install.sh --profile exemple-client
+          python3 - "$HOME/.copilot/mcp-config.json" <<'PY'
+          import json, sys
+          s = set(json.load(open(sys.argv[1]))["mcpServers"])
+          assert s == {"microsoft-learn"}, s
+          PY
+          test -L "$HOME/.agentic/profile"
+          grep -q 'profile/instructions/AGENTS.md' "$HOME/.config/opencode/opencode.jsonc"
+
+  install-windows:
+    needs: lint
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [pwsh, powershell]   # PowerShell 7 et Windows PowerShell 5.1
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    env:
+      AGENTIC_TEST_HOME: ${{ runner.temp }}\home
+    steps:
+      - uses: actions/checkout@v4
+      - name: Poste perso (vault + palace), deux fois pour l'idempotence
+        run: |
+          New-Item -ItemType Directory -Force "$env:AGENTIC_TEST_HOME\vault\.obsidian" | Out-Null
+          1..2 | ForEach-Object { .\scripts\install.ps1 -Vault "$env:AGENTIC_TEST_HOME\vault" -Palace "$env:AGENTIC_TEST_HOME\.mempalace\perso" -MempalaceCmd "mempalace-mcp --stdio" }
+          $cm = Get-Content "$env:AGENTIC_TEST_HOME\.claude\CLAUDE.md" -Raw
+          if (([regex]::Matches($cm, 'agentic:begin')).Count -ne 1) { throw "bloc CLAUDE.md dupliqué" }
+          $cp = (Get-Content "$env:AGENTIC_TEST_HOME\.copilot\mcp-config.json" -Raw | ConvertFrom-Json).mcpServers
+          if (-not ($cp.mempalace -and $cp.'microsoft-learn')) { throw "Copilot MCP incomplet" }
+          if (@($cp.mempalace.args).Count -ne 1) { throw "args mempalace mal rendus" }
+          $oc = Get-Content "$env:AGENTIC_TEST_HOME\.config\opencode\opencode.jsonc" -Raw
+          if ($oc -notmatch '"MEMPALACE_PALACE_PATH"') { throw "OpenCode : environnement mempalace absent" }
+          $n = @(Get-ChildItem "$env:AGENTIC_TEST_HOME\.claude\skills" | Where-Object { Test-Path "$($_.FullName)\SKILL.md" }).Count
+          if ($n -lt 7) { throw "skills liés : $n" }
+          .\scripts\doctor.ps1 -NoFetch
+          if ($LASTEXITCODE) { throw "doctor en erreur" }
+      - name: Bascule en profil client
+        run: |
+          .\scripts\install.ps1 -ProfileName exemple-client
+          $cp = (Get-Content "$env:AGENTIC_TEST_HOME\.copilot\mcp-config.json" -Raw | ConvertFrom-Json).mcpServers
+          $names = @($cp.PSObject.Properties.Name)
+          if (($names -join ',') -ne 'microsoft-learn') { throw "Copilot MCP attendus : microsoft-learn ; obtenus : $($names -join ',')" }
+          $oc = Get-Content "$env:AGENTIC_TEST_HOME\.config\opencode\opencode.jsonc" -Raw
+          if ($oc -notmatch 'profile/instructions/AGENTS.md') { throw "instructions du profil absentes" }
+      - name: Packaging des skills pour claude.ai
+        run: .\scripts\package-skills.ps1
