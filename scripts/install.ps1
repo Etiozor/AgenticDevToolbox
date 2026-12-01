@@ -81,8 +81,8 @@ if (-not (Test-Path $ProfileDir)) { $ProfileDir = "" }
 if (-not $DryRun) { New-Item -ItemType Directory -Force $AgenticHome | Out-Null }
 New-Junction (Join-Path $AgenticHome "instructions") (Join-Path $Repo "vault\instructions")
 foreach ($pair in @(@("profile", $ProfileDir), @("overlay", $Overlay))) {
-  $l = Join-Path $AgenticHome $pair[0]
-  if ($pair[1]) { New-Junction $l $pair[1] } elseif (Is-Link $l) { Remove-Link $l }
+  $lnk = Join-Path $AgenticHome $pair[0]
+  if ($pair[1]) { New-Junction $lnk $pair[1] } elseif (Is-Link $lnk) { Remove-Link $lnk }
 }
 
 # Couches : chemin réel, et chemin « via » ~\.agentic (les liens créés passent par là)
@@ -246,7 +246,8 @@ foreach ($t in "opencode", "claude", "copilot") {
 }
 
 # OpenCode : config entière rendue depuis le modèle
-$oc = [ordered]@{}
+# (noms de variables insensibles à la casse en PowerShell : $ocMcp ≠ $Oc, le chemin)
+$ocMcp = [ordered]@{}
 foreach ($n in $Managed.opencode) {
   $r = $Chosen[$n]
   if ($r.Kind -eq "http") {
@@ -256,12 +257,12 @@ foreach ($n in $Managed.opencode) {
     $d = [ordered]@{ type = "local"; command = $r.Command; enabled = $true }
     if ($r.Env.Count) { $d.environment = To-OcEnv $r.Env }
   }
-  $oc[$n] = $d
+  $ocMcp[$n] = $d
 }
 $OcDir = Join-Path $UserHome ".config\opencode"
 $Oc = Join-Path $OcDir "opencode.jsonc"
 $instrJson = ConvertTo-Json -InputObject @($InstrFiles | ForEach-Object { To-Slash $_ }) -Compress
-$mcpJson = if ($oc.Count) { ConvertTo-Json -InputObject $oc -Depth 10 } else { "{}" }
+$mcpJson = if ($ocMcp.Count) { ConvertTo-Json -InputObject $ocMcp -Depth 10 } else { "{}" }
 $tpl = Read-Text (Join-Path $Repo "vault\settings\opencode.template.jsonc")
 $tpl = $tpl.Replace("__INSTRUCTIONS__", $instrJson).Replace("__MCP__", $mcpJson)
 Backup $Oc
