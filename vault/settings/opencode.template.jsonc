@@ -1,21 +1,12 @@
 // Modèle de config globale OpenCode — rendu par scripts/install.* vers
-// ~/.config/opencode/opencode.jsonc. Les jetons __X__ sont remplacés à l'installation.
+// ~/.config/opencode/opencode.jsonc. Ne pas éditer le fichier rendu : il est régénéré.
+//   instructions : AGENTS.md du socle, local.md, puis AGENTS.md du profil et de l'overlay
+//   mcp          : serveurs retenus pour ce poste depuis vault/mcp/servers.json (+ couches)
 // Aucun secret ici : les fournisseurs (GitHub Copilot, clés client…) se connectent avec
 // /connect et sont stockés dans ~/.local/share/opencode/auth.json, propre au poste.
+// Les secrets des serveurs MCP sont des références {env:NOM}, lues au lancement.
 {
   "$schema": "https://opencode.ai/config.json",
-  "instructions": [
-    "__AGENTIC_HOME__/instructions/AGENTS.md",
-    "__AGENTIC_HOME__/local.md"
-  ],
-  "mcp": {
-    "mempalace": {
-      "type": "local",
-      "command": __MEMPALACE_CMD__,
-      "environment": {
-        "MEMPALACE_PALACE_PATH": "{env:MEMPALACE_PALACE_PATH}"
-      },
-      "enabled": __MEMPALACE_ENABLED__
-    }
-  }
+  "instructions": __INSTRUCTIONS__,
+  "mcp": __MCP__
 }
