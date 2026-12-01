@@ -1,0 +1,21 @@
+// Modèle de config globale OpenCode — rendu par scripts/install.* vers
+// ~/.config/opencode/opencode.jsonc. Les jetons __X__ sont remplacés à l'installation.
+// Aucun secret ici : les fournisseurs (GitHub Copilot, clés client…) se connectent avec
+// /connect et sont stockés dans ~/.local/share/opencode/auth.json, propre au poste.
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "__AGENTIC_HOME__/instructions/AGENTS.md",
+    "__AGENTIC_HOME__/local.md"
+  ],
+  "mcp": {
+    "mempalace": {
+      "type": "local",
+      "command": __MEMPALACE_CMD__,
+      "environment": {
+        "MEMPALACE_PALACE_PATH": "{env:MEMPALACE_PALACE_PATH}"
+      },
+      "enabled": __MEMPALACE_ENABLED__
+    }
+  }
+}

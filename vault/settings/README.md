@@ -6,6 +6,10 @@ Configs réutilisables, **débarrassées des chemins machine et des secrets**.
 
 - **`claude-code.preferences.json`** — mes préférences Claude Code (model, effort, thème,
   TUI, permissions). Extrait portable de `~/.claude/settings.json`.
+- **`opencode.template.jsonc`** — modèle de config globale OpenCode (instructions communes,
+  MCP MemPalace). Rendu par `scripts/install.*` vers `~/.config/opencode/opencode.jsonc` ;
+  les jetons `__X__` y sont remplacés par les chemins du poste. Aucun fournisseur ni clé :
+  les connexions se font par `/connect`.
 
 ## Comment réappliquer
 

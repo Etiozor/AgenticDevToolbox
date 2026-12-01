@@ -14,6 +14,22 @@ Les outils eux-mêmes (les « moteurs »), classés indépendamment du LLM sous-
 
 ---
 
+### OpenCode
+- **Lien** : `github.com/anomalyco/opencode` · `opencode.ai`
+- **Type** : CLI / TUI / desktop agentique, open source
+- **Compatibilité** : **agnostique** — 75+ fournisseurs (GitHub Copilot officiellement pris
+  en charge, Azure OpenAI, Bedrock, API Anthropic/OpenAI, modèles locaux). ⚠️ Les abonnements
+  Claude Pro/Max ne sont **pas** utilisables dans OpenCode (interdit par Anthropic) : garder
+  Claude Code pour la licence Claude.
+- **Installation** : voir `opencode.ai` ; fournisseurs via `/connect`.
+- **À quoi ça sert** : harnais commun pour la licence Copilot et les jetons des clients.
+  Lit `~/.claude/skills/`, les `instructions` de `opencode.jsonc`, les serveurs MCP.
+- **Notes** : config globale générée depuis
+  [`vault/settings/opencode.template.jsonc`](../vault/settings/opencode.template.jsonc)
+  par `scripts/install.*`.
+
+---
+
 ### Claude Code Usage Monitor (`claude-monitor`)
 - **Lien** : `github.com/Maciek-roboblog/Claude-Code-Usage-Monitor` · Licence MIT
 - **Type** : CLI de monitoring (package Python `claude-monitor`)

@@ -1,14 +1,21 @@
 # Instructions / règles
 
-Fichiers d'instructions portables, par écosystème. Même intention, noms différe
-nstructions globales Claude Code. Copie vers `~/.claude/CLAUDE.md`
-  sur une nouvelle machine. Contient le câblage du déclencheur `/graphify`.
+Fichiers d'instructions portables. Une seule source canonique, lue par tous les harnais.
+
+- **`AGENTS.md`** — **source canonique**, agnostique : style de réponse, contexte du poste,
+  second cerveau (vault Obsidian + MemPalace), confidentialité client, rigueur
+  intellectuelle. Lu par OpenCode via `instructions`, par Claude Code via import.
+- **`CLAUDE.md`** — spécifique Claude Code : importe `AGENTS.md` et `~/.agentic/local.md`,
+  plus le câblage `/graphify`. Inséré comme bloc géré dans `~/.claude/CLAUDE.md`.
 - **`ponytail-AGENTS.md`** — ruleset « lazy senior dev mode » (MIT, DietrichGebert), version
   instruction-only pour plateformes sans plugin. Sur Claude Code, préférer l'installation via
   marketplace (voir [catalog/frameworks.md](../../catalog/frameworks.md)).
 
-> Les infos volatiles/personnelles (email, date courante) sont injectées par l'environnement
-> et **ne doivent pas** être stockées en dur ici.
+Installation : `scripts/install.*` crée `~/.agentic/instructions` comme **lien** vers ce
+dossier ; toute modification ici est donc active sur le poste après un `git pull`.
+
+> Les infos propres au poste (profil, chemins du vault et du palace) sont dans
+> `~/.agentic/local.md`, généré par le script, **jamais** ici : ce dépôt est public.
 
 ## Modules (à la carte)
 
