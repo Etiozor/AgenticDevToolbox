@@ -85,3 +85,9 @@ jobs:
           if ($oc -notmatch 'profile/instructions/AGENTS.md') { throw "instructions du profil absentes" }
       - name: Packaging des skills pour claude.ai
         run: .\scripts\package-skills.ps1
+      - name: Fichiers générés (en cas d'échec)
+        if: failure()
+        run: |
+          foreach ($f in ".config\opencode\opencode.jsonc", ".copilot\mcp-config.json", ".agentic\state.json", ".agentic\local.md") {
+            Write-Host "===== $f"; Get-Content (Join-Path $env:AGENTIC_TEST_HOME $f) -ErrorAction SilentlyContinue
+          }
