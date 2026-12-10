@@ -4,12 +4,13 @@ Commandes paramétrées invocables (`/nom`) et prompts réutilisables.
 
 ---
 
-### Commandes GSD (`/gsd-*`) & natives
-- **Source** : les skills [GSD](frameworks.md) exposent des commandes `/gsd-*` ; Claude Code
+### Commandes ECC & natives
+- **Source** : [ECC](frameworks.md) installe ~105 commandes dans `~/.config/opencode/commands/`
+  (`/plan`, `/tdd`, `/code-review`, `/build-fix`, `/refactor-clean`…) ; Claude Code
   ajoute des commandes natives (`/code-review`, `/security-review`, `/loop`, `/schedule`…).
-- **Compatibilité** : Claude Code
-- **À quoi ça sert** : piloter le workflow (plan, execute, review, ship…) depuis le chat.
-- **Notes** : réinstallables via GSD ; ne cataloguer ici que les commandes **maison**.
+- **Compatibilité** : OpenCode (ECC) · Claude Code (natives)
+- **À quoi ça sert** : piloter le workflow (plan, TDD, revue, correction de build…) depuis le chat.
+- **Notes** : réinstallables via ECC ; ne cataloguer ici que les commandes **maison**.
 
 ---
 

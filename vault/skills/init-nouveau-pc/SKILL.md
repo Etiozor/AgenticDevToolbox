@@ -98,7 +98,7 @@ affiche les serveurs retenus et la raison de chaque serveur ignoré : relaie-les
 
 1. **Accès au vault depuis Claude Code** : ajoute le chemin du vault à
    `permissions.additionalDirectories` dans `~/.claude/settings.json`. Lis le fichier,
-   fusionne (ne remplace pas : il contient le câblage GSD), réécris en JSON valide.
+   fusionne (ne remplace pas : il peut contenir d'autres réglages, par exemple les hooks MemPalace), réécris en JSON valide.
 2. **Accès au vault depuis OpenCode** : le vault est hors projet ; OpenCode demandera la
    permission au premier accès. Si je veux l'autoriser en permanence, propose d'ajouter la
    règle `external_directory` dans `opencode.jsonc` en vérifiant d'abord la syntaxe dans la

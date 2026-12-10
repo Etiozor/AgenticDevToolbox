@@ -5,16 +5,14 @@ PostToolUse, Stop, PreCompact…). Câblés dans `settings.json`.
 
 ---
 
-### Hooks GSD
-- **Source** : fournis par le framework [GSD](frameworks.md) dans `~/.claude/hooks/`
-- **Type** : hooks (Node.js / Bash)
-- **Compatibilité** : Claude Code
-- **Installation** : via `npx gsd-core` (câblage auto dans `settings.json`)
-- **À quoi ça sert** : garde de commit, monitoring de contexte, statusline, boundary de
-  phase, scanner d'injection à la lecture, workflow-guard, mise à jour graphify…
-- **Notes** : les entrées `hooks` de mon `settings.json` pointent vers ces scripts avec des
-  **chemins absolus Windows** → non portables tels quels. Voir la config portable dans
-  [`vault/settings/`](../vault/settings/) et le [bootstrap](../docs/bootstrap.md).
+### Hooks ECC (plugin OpenCode)
+- **Source** : [ECC](frameworks.md), plugin `plugins/ecc-hooks.ts`
+- **Type** : plugin de hooks (TypeScript) — Prettier, vérification de types, rappels avant push…
+- **Compatibilité** : OpenCode 2.x
+- **Installation** : **non activés** (profil `opencode`, sans `hooks-runtime`). Pour les activer :
+  `node scripts/install-apply.js --target opencode --profile opencode --modules hooks-runtime --enable-hooks`
+- **Notes** : les profils se règlent avec `ECC_HOOK_PROFILE` (`minimal`, `standard`, `strict`)
+  et `ECC_DISABLED_HOOKS`.
 
 ---
 

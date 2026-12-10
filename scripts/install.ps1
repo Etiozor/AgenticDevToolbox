@@ -135,7 +135,7 @@ foreach ($k in $vars.Keys) {
 }
 
 # --- 3. Skills : une jonction par skill dans ~\.claude\skills ------------------
-# (lu par Claude Code, OpenCode et Copilot ; on ne touche pas aux skills installés par GSD)
+# (lu par Claude Code, OpenCode et Copilot ; on ne touche pas aux skills installés par d'autres outils)
 $SkillsDir = Join-Path $UserHome ".claude\skills"
 if (-not $DryRun) { New-Item -ItemType Directory -Force $SkillsDir | Out-Null }
 Get-ChildItem $SkillsDir -Force -ErrorAction SilentlyContinue | Where-Object { Is-Link $_.FullName } |
