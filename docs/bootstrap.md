@@ -88,12 +88,23 @@ sont des variables d'environnement référencées en `${NOM}` dans le registre.
 
 ## 5. Frameworks et préférences Claude Code
 
+**ECC pour OpenCode** (optionnel, prérequis : Node.js 18+ et Git). Détail et réglages retenus :
+[`catalog/frameworks.md`](../catalog/frameworks.md).
+
 ```bash
-npx gsd-core            # skills + agents + hooks GSD dans ~/.claude
+git clone --depth 1 https://github.com/affaan-m/ECC.git ~/ECC
+cd ~/ECC && npm install && npm run build:opencode
+node scripts/install-apply.js --target opencode --profile opencode
+node scripts/ecc.js doctor --target opencode
 ```
 
-Le `settings.json` généré par GSD contient le câblage des hooks (chemins absolus). Fusionne
-seulement tes préférences portables depuis
+ECC écrit un `~/.config/opencode/opencode.json` qui se fusionne avec le `opencode.jsonc` géré
+par la toolbox (le doctor le signale par un avertissement, c'est attendu). Ensuite, pour
+limiter le contexte always-on, retire de sa clé `instructions` les skills `e2e-testing`,
+`verification-loop`, `strategic-compact` et `eval-harness` (garde `INSTRUCTIONS.md` et
+`tdd-workflow`). Ils restent chargeables à la demande.
+
+**Claude Code** : fusionne seulement tes préférences portables depuis
 [`vault/settings/claude-code.preferences.json`](../vault/settings/claude-code.preferences.json)
 (`model`, `effortLevel`, `theme`, `tui`, `permissions`), et ajoute le chemin du vault à
 `permissions.additionalDirectories` (le skill d'init le fait pour toi).
@@ -160,7 +171,7 @@ les harnais installés et le retard de la toolbox sur `origin`. Ensuite, dans un
 
 - « où est mon vault et quel est mon profil ? » → l'agent répond depuis `local.md`.
 - « qu'est-ce que je sais sur <un sujet du vault> ? » → l'agent lit `index.md` puis les pages.
-- `/graphify` et `/gsd-*` répondent (Claude Code).
+- `/graphify` répond (Claude Code) ; `/plan` et `/code-review` répondent (OpenCode avec ECC).
 
 ---
 

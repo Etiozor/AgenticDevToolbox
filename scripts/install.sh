@@ -121,7 +121,7 @@ for rc in "$HOME/.bashrc" "$HOME/.zshrc"; do
 done
 
 # --- 3. Skills : un lien par skill dans ~/.claude/skills -----------------------
-# (lu par Claude Code, OpenCode et Copilot ; on ne touche pas aux skills installés par GSD)
+# (lu par Claude Code, OpenCode et Copilot ; on ne touche pas aux skills installés par d'autres outils)
 SKILLS="$HOME/.claude/skills"
 run mkdir -p "$SKILLS"
 for l in "$SKILLS"/*; do # nettoie nos anciens liens (changement de profil, skill supprimé)

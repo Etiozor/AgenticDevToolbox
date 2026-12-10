@@ -59,8 +59,9 @@ branche indifféremment sur Claude Code, Cursor, et tout client compatible. Priv
     (interface `mempalace/backends/base.py`).
   - **CLI + API Python**, abstraction d'embeddings (local ou API compatible OpenAI),
     commandes *mine* (extraction depuis fichiers de projet et transcripts).
-- **Notes** : mémoire **locale, zéro appel API** (96,6 % R@5 sur LongMemEval). Déjà intégré à
-  mon workflow GSD via les skills/agents `gsd-mempalace-*` (capture/recall/curator).
+- **Notes** : mémoire **locale, zéro appel API** (96,6 % R@5 sur LongMemEval). Intégré via
+  le serveur MCP `mempalace` (OpenCode, Claude Code) et les hooks `Stop`/`PreCompact`/`SessionEnd`
+  de Claude Code.
 
 ---
 

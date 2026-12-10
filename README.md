@@ -79,7 +79,7 @@ directement par `scripts/install.ps1` / `scripts/install.sh`), vérifiée par
 ```
 .
 ├── catalog/                 # Index de ressources externes (par concept)
-│   ├── frameworks.md        # Frameworks agentiques (GSD…)
+│   ├── frameworks.md        # Frameworks agentiques (ECC, ponytail…)
 │   ├── skills.md            # Skills réutilisables
 │   ├── agents.md            # Définitions d'agents / subagents
 │   ├── hooks.md             # Hooks de cycle de vie

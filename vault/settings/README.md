@@ -14,11 +14,9 @@ Configs réutilisables, **débarrassées des chemins machine et des secrets**.
 
 ## Comment réappliquer
 
-Ne **pas** écraser bêtement `~/.claude/settings.json` : il contient le câblage des hooks GSD
-(chemins absolus) régénéré par l'installeur. À la place :
-
-1. Installe GSD (`npx gsd-core`) → il recrée les blocs `hooks`/`statusLine`.
-2. Fusionne les clés de `claude-code.preferences.json` (model, effortLevel, theme, tui,
-   permissions) dans le `settings.json` généré.
+Ne **pas** écraser bêtement `~/.claude/settings.json` : il peut contenir des réglages propres
+au poste (hooks MemPalace avec chemins absolus, plugins, `additionalDirectories`). À la place,
+fusionne les clés de `claude-code.preferences.json` (model, effortLevel, theme, tui,
+permissions) dans le `settings.json` existant.
 
 Détails : [`docs/bootstrap.md`](../../docs/bootstrap.md).

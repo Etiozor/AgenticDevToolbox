@@ -5,10 +5,11 @@ Capacités packagées (un `SKILL.md` + ressources) déclenchables à la demande.
 ---
 
 ### graphify
-- **Lien** : local `~/.claude/skills/graphify/SKILL.md` _(écosystème GSD)_
+- **Lien** : local `~/.claude/skills/graphify/SKILL.md`
 - **Type** : skill
 - **Compatibilité** : Claude Code
-- **Installation** : fourni avec GSD ; déclencheur `/graphify`
+- **Installation** : installé à l'origine avec GSD, conservé après sa suppression (2026-12-10) ;
+  déclencheur `/graphify`. Source de réinstallation à retrouver si besoin.
 - **À quoi ça sert** : transforme n'importe quelle entrée (code, docs, papiers, images,
   vidéos) en graphe de connaissances persistant (god nodes, détection de communautés,
   requêtes/chemins/explications).

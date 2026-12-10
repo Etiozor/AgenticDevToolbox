@@ -7,7 +7,7 @@ Index curé des ressources **externes** de développement agentique (rien qui s'
 
 | Fichier | Contenu |
 |---|---|
-| [frameworks.md](frameworks.md) | Frameworks agentiques complets (GSD…) |
+| [frameworks.md](frameworks.md) | Frameworks agentiques complets (ECC, ponytail…) |
 | [skills.md](skills.md) | Skills réutilisables |
 | [agents.md](agents.md) | Définitions d'agents / subagents |
 | [hooks.md](hooks.md) | Hooks de cycle de vie |
