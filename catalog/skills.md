@@ -78,6 +78,21 @@ Capacités packagées (un `SKILL.md` + ressources) déclenchables à la demande.
 
 ---
 
+### grill-me · grilling (Matt Pocock)
+- **Source** : `github.com/mattpocock/skills` (`skills/productivity/`), commit `dc4eb4d` (2026-12-13) ·
+  Licence MIT — versionnées au coffre [`vault/skills/`](../vault/skills/) avec leur `LICENSE`
+- **Type** : skills (2), instructions seules, sans script ni outil
+- **Compatibilité** : agnostique (format SKILL.md) — Claude Code, OpenCode, Copilot
+- **Installation** : `scripts/install.*` crée les liens vers `~/.claude/skills` ; nouvelle session requise
+- **À quoi ça sert** : `grill-me` lance un interrogatoire sur un plan ou une idée, par séries de
+  questions numérotées avec une réponse recommandée, jusqu'à ce que toutes les décisions soient
+  tranchées. Il n'écrit aucun fichier.
+- **Notes** : `grill-me` ne contient qu'une ligne et délègue à `grilling` : **les deux sont requis**.
+  Lancement manuel (`disable-model-invocation: true` côté Claude Code). À utiliser dans une
+  conversation neuve. Fichiers `agents/openai.yaml` (métadonnées Codex) volontairement omis.
+
+---
+
 <!-- Gabarit :
 ### Nom
 - **Lien** :
